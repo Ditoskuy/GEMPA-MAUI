@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GEMPA.MainDashboardPage"
+             Title="Dashboard Warga">
+
+    <ScrollView BackgroundColor="#F8FAFC">
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="DASHBOARD WARGA" FontSize="24" FontAttributes="Bold" TextColor="#1E293B"/>
+                    <Label x:Name="LabelWelcome" Text="Selamat Datang, User" FontSize="14" TextColor="#64748B"/>
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Logout" BackgroundColor="#EF4444" TextColor="White" Clicked="OnLogoutClicked"/>
+            </Grid>
+
+            <Label Text=" STATUS LIVE AREA" FontAttributes="Bold" TextColor="#334155" Margin="0,10,0,0"/>
+            <Border Padding="15" BackgroundColor="White" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" RowSpacing="10" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                            <Label Text="Temperatur" FontSize="12" TextColor="#64748B"/>
+                            <Label x:Name="LabelTemp" Text="0 °C" FontSize="18" FontAttributes="Bold" TextColor="#0F172A"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                            <Label Text="Kelembaban Tanah" FontSize="12" TextColor="#64748B"/>
+                            <Label x:Name="LabelSoil" Text="0 %" FontSize="18" FontAttributes="Bold" TextColor="#0F172A"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                            <Label Text="Getaran (Vibration)" FontSize="12" TextColor="#64748B"/>
+                            <Label x:Name="LabelVib" Text="0 Hz" FontSize="18" FontAttributes="Bold" TextColor="#0F172A"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                            <Label Text="Kadar Asap" FontSize="12" TextColor="#64748B"/>
+                            <Label x:Name="LabelSmoke" Text="0 ppm" FontSize="18" FontAttributes="Bold" TextColor="#0F172A"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text=" ANALISIS SISTEM CERDAS" FontAttributes="Bold" TextColor="#334155"/>
+            <Border Padding="15" BackgroundColor="White" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Grid.Column="0" Text="Neural Network: " FontAttributes="Bold" TextColor="#334155"/>
+                        <Label Grid.Column="1" x:Name="LabelNeural" Text="Menunggu data..." TextColor="#0284C7" FontAttributes="Bold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Grid.Column="0" Text="Fuzzy Logic: " FontAttributes="Bold" TextColor="#334155"/>
+                        <Label Grid.Column="1" x:Name="LabelFuzzy" Text="Menunggu data..." TextColor="#7C3AED" FontAttributes="Bold"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text=" CHAT INTERAKTIF GEMINI AI (MANUAL)" FontAttributes="Bold" TextColor="#334155"/>
+            <Border Padding="15" BackgroundColor="White" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="12">
+                    <ScrollView HeightRequest="120" BackgroundColor="#F1F5F9" Padding="10">
+                        <Label x:Name="LabelAi" 
+                               Text="Gemini AI: Halo! Silakan ketik pertanyaan Anda di bawah untuk berkonsultasi mengenai kondisi darurat atau panduan keselamatan kebencanaan secara langsung." 
+                               FontSize="14" 
+                               TextColor="#1E3A8A" 
+                               LineBreakMode="WordWrap"/>
+                    </ScrollView>
+
+                    <BoxView HeightRequest="1" Color="#E2E8F0"/>
+
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                        <Entry Grid.Column="0" 
+                               x:Name="EntryChatWarga" 
+                               Placeholder="Tanyakan sesuatu ke Gemini AI (misal: cara evakuasi)..." 
+                               TextColor="#0F172A"
+                               BackgroundColor="#F8FAFC"/>
+                        <Button Grid.Column="1" 
+                                Text="Kirim" 
+                                BackgroundColor="#2563EB" 
+                                TextColor="White" 
+                                FontAttributes="Bold"
+                                Clicked="OnSendChatWargaClicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="REFRESH DATA TERBARU" 
+                    BackgroundColor="#10B981" 
+                    TextColor="White" 
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    Clicked="OnRefreshClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

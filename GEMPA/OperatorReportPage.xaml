@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GEMPA.OperatorReportPage"
+             Title="Panel Kontrol Operator"
+             BackgroundColor="#0F172A">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+                <VerticalStackLayout Grid.Column="0">
+                    <Label Text="PANEL KONTROL OPERATOR" FontSize="22" FontAttributes="Bold" TextColor="#F8FAFC"/>
+                    <Label x:Name="LabelOperatorInfo" Text="Operator: Aktif" FontSize="13" TextColor="#94A3B8"/>
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Logout" BackgroundColor="#EF4444" TextColor="White" Clicked="OnLogoutClicked"/>
+            </Grid>
+
+            <!-- PRIORITAS 3: INPUT KIRIM PESAN INSTRUKSI KE WARGA -->
+            <Label Text=" MAKLUMAT &amp; INSTRUKSI DARURAT UNTUK WARGA" FontAttributes="Bold" TextColor="#F59E0B" Margin="0,5,0,0"/>
+            <Border BackgroundColor="#1E293B" Padding="15" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="10">
+                    <Entry x:Name="EntryPesanWarga" 
+                           Placeholder="Ketik pesan peringatan evakuasi di sini untuk dikirim ke warga..." 
+                           TextColor="White" 
+                           PlaceholderColor="#64748B"/>
+                    <Button Text="KIRIM INSTRUKSI KEBENCANAAN" 
+                            BackgroundColor="#F59E0B" 
+                            TextColor="White" 
+                            FontAttributes="Bold" 
+                            Clicked="OnKirimPesanKeWargaClicked"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text=" INPUT SIMULASI SENSOR LIVE" FontAttributes="Bold" TextColor="#38BDF8"/>
+            <Border BackgroundColor="#1E293B" Padding="15" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Temperatur (°C)" TextColor="#94A3B8" FontSize="12"/>
+                            <Entry x:Name="EntryTemp" Text="35" TextColor="White" Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Kelembaban Tanah (%)" TextColor="#94A3B8" FontSize="12"/>
+                            <Entry x:Name="EntrySoil" Text="45" TextColor="White" Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="Getaran / Vibration (Hz)" TextColor="#94A3B8" FontSize="12"/>
+                            <Entry x:Name="EntryVib" Text="12" TextColor="White" Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Kadar Asap (ppm)" TextColor="#94A3B8" FontSize="12"/>
+                            <Entry x:Name="EntrySmoke" Text="150" TextColor="White" Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text=" PREVIEW ANALISIS SISTEM" TextColor="#38BDF8"/>
+            <Border BackgroundColor="#1E293B" Padding="15" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="8">
+                    <Button Text="Hitung &amp; Proses Analisis" BackgroundColor="#0EA5E9" TextColor="White" Clicked="OnProcessAnalysisClicked"/>
+                    <Grid ColumnDefinitions="Auto, *" Margin="0,5,0,0">
+                        <Label Grid.Column="0" Text="Neural Network: " TextColor="#94A3B8" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" x:Name="LabelNeuralPreview" Text="Belum diproses" TextColor="#38BDF8" FontAttributes="Bold"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Grid.Column="0" Text="Fuzzy Logic: " TextColor="#94A3B8" FontAttributes="Bold"/>
+                        <Label Grid.Column="1" x:Name="LabelFuzzyPreview" Text="Belum diproses" TextColor="#A855F7" FontAttributes="Bold"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text=" KONSULTASI STRATEGI KEBENCANAAN (GEMINI AI)" TextColor="#38BDF8"/>
+            <Border BackgroundColor="#1E293B" Padding="15" StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="10">
+                    <ScrollView HeightRequest="100" BackgroundColor="#0F172A" Padding="8">
+                        <Label x:Name="LabelAiOperator" Text="Gemini AI: Berikan perintah khusus atau tanyakan rekomendasi taktis evakuasi/pemadaman tim lapangan di sini." TextColor="#F1F5F9" FontSize="14" LineBreakMode="WordWrap"/>
+                    </ScrollView>
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <Entry Grid.Column="0" x:Name="EntryChatOperator" Placeholder="Ketik instruksi taktis lapangan..." TextColor="White" PlaceholderColor="#64748B"/>
+                        <Button Grid.Column="1" Text="Tanya AI" BackgroundColor="#2563EB" TextColor="White" Clicked="OnSendChatOperatorClicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="PUBLIKASIKAN LAPORAN REAL-TIME" BackgroundColor="#10B981" TextColor="White" FontAttributes="Bold" HeightRequest="50" Clicked="OnPublishReportClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

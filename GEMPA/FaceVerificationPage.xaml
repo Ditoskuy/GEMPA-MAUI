@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="GEMPA.FaceVerificationPage"
+    BackgroundColor="#F8FAFC">
+
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Center">
+
+        <Label
+            x:Name="LabelRole"
+            Text="Memuat data verifikasi..."
+            FontSize="20"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            HorizontalTextAlignment="Center"/>
+
+        <Border StrokeShape="RoundRectangle 8" StrokeThickness="1" Stroke="#E2E8F0" HeightRequest="250" BackgroundColor="#E2E8F0">
+            <Image
+                x:Name="CameraPreview"
+                Aspect="AspectFill"/>
+        </Border>
+
+        <Button
+            Text="📷 Buka Kamera &amp; Verifikasi Wajah"
+            BackgroundColor="#6C5CE7"
+            TextColor="White"
+            Clicked="OnVerifyClicked"/>
+
+        <Button
+            x:Name="BtnLanjut"
+            Text="🔓 Masuk ke Dashboard"
+            BackgroundColor="#10B981"
+            TextColor="White"
+            FontAttributes="Bold"
+            IsVisible="False"
+            Clicked="OnNextClicked"/>
+
+        <Button
+            Text="⬅️ Kembali"
+            BackgroundColor="#64748B"
+            TextColor="White"
+            Clicked="OnCancelClicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>

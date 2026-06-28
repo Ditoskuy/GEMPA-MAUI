@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GEMPA.RegisterPage"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="20"
+            VerticalOptions="Center">
+
+            <Label
+                Text="📝 Registrasi Akun Baru"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="#0F172A"
+                HorizontalOptions="Center"/>
+
+            <!-- Username -->
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Username:"
+                    TextColor="#475569"
+                    FontAttributes="Bold"/>
+
+                <Entry
+                    x:Name="EntryUsername"
+                    Placeholder="Masukkan username baru"
+                    TextColor="#0F172A"/>
+
+            </VerticalStackLayout>
+
+            <!-- Password -->
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Password:"
+                    TextColor="#475569"
+                    FontAttributes="Bold"/>
+
+                <Entry
+                    x:Name="EntryPassword"
+                    IsPassword="True"
+                    Placeholder="******"
+                    TextColor="#0F172A"/>
+
+            </VerticalStackLayout>
+
+            <!-- Role -->
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Pilih Role Akses:"
+                    TextColor="#475569"
+                    FontAttributes="Bold"/>
+
+                <Border
+                    StrokeShape="RoundRectangle 4"
+                    StrokeThickness="1"
+                    Stroke="#CBD5E1"
+                    Padding="5,0">
+
+                    <Picker
+                        x:Name="PickerRole"
+                        Title="-- Pilih Role --"
+                        TextColor="#0F172A">
+
+                        <Picker.Items>
+                            <x:String>Warga</x:String>
+                            <x:String>Operator</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+            <!-- Preview Wajah -->
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="Sertifikasi Wajah:"
+                    TextColor="#475569"
+                    FontAttributes="Bold"/>
+
+                <Border
+                    StrokeShape="RoundRectangle 8"
+                    StrokeThickness="1"
+                    Stroke="#E2E8F0"
+                    HeightRequest="150"
+                    BackgroundColor="#E2E8F0">
+
+                    <Image
+                        x:Name="ImagePreviewWajah"
+                        Aspect="AspectFill"/>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+            <!-- Tombol Ambil Foto -->
+
+            <Button
+                Margin="0,5"
+                Text="📷 Ambil Foto Wajah"
+                BackgroundColor="#6C5CE7"
+                TextColor="White"
+                Clicked="OnCaptureFaceClicked"/>
+
+            <!-- Progress -->
+
+            <ProgressBar
+                x:Name="FaceProgress"
+                Progress="0"
+                HeightRequest="8"
+                ProgressColor="#10B981"/>
+
+            <Label
+                x:Name="LabelFaceStatus"
+                Text="Belum mengambil foto wajah"
+                HorizontalOptions="Center"
+                TextColor="#64748B"
+                FontSize="12"/>
+
+            <!-- Tombol Register -->
+
+            <Button
+                Margin="0,5"
+                Text="💾 Simpan Akun Permanen"
+                BackgroundColor="#10B981"
+                TextColor="White"
+                FontAttributes="Bold"
+                Clicked="OnRegisterUserClicked"/>
+
+            <!-- Status Register -->
+
+            <Border
+                StrokeShape="RoundRectangle 8"
+                BackgroundColor="#ECFDF5"
+                Padding="10">
+
+                <Label
+                    x:Name="LabelRegisterStatus"
+                    Text="Menunggu registrasi..."
+                    HorizontalOptions="Center"
+                    TextColor="#065F46"/>
+
+            </Border>
+
+            <!-- Tombol Kembali -->
+
+            <Button
+                Margin="0,5"
+                Text="⬅️ Kembali"
+                BackgroundColor="#64748B"
+                TextColor="White"
+                Clicked="OnBackClicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
